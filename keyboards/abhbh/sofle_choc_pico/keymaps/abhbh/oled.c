@@ -33,16 +33,16 @@ void render_modifiers(uint8_t modifiers) {
 }
 
 
-void render_layer_state(void) {
-    switch (get_highest_layer(layer_state)) {
+void render_layer_state(uint8_t toplayerstate) {
+    switch (toplayerstate) {
         case 0:
             oled_write_P(PSTR("     "), false);
             break;
         case 1:
-            oled_write_P(PSTR("  EXT"), false);
+            oled_write_P(PSTR("EXTND"), false);
             break;
         case 2:
-            oled_write_P(PSTR("  SYM"), false);
+            oled_write_P(PSTR("SYMBL"), false);
             break;
         case 3:
             oled_write_P(PSTR("ADJFN"), false);
@@ -51,41 +51,47 @@ void render_layer_state(void) {
             oled_write_P(PSTR("WK&NM"), false);
             break;
         case 5:
-            oled_write_P(PSTR(" LGCY"), false);
+            oled_write_P(PSTR("LGACY"), false);
             break;
         default:
-            oled_write_P(PSTR("Undefined"), false);
+            oled_write_P(PSTR("Undef"), false);
     }
 }
 
-void render_led_state(void) {
-    // Host Keyboard LED Status
-    led_t led_state = host_keyboard_led_state();
+void render_led_state(led_t led_state) {
     oled_write_P(led_state.num_lock ? PSTR("     ") : PSTR("NLOFF"), false);
     oled_write_P(led_state.scroll_lock ? PSTR("SLKON") : PSTR("     "), false);
     oled_write_P(led_state.caps_lock ? PSTR("CAPS!") : PSTR("     "), false);
-    
 }
 
 
 bool oled_task_user(void) {
 
-    if (is_keyboard_master()) {
+    static uint8_t prev_layer = 0;
+    static led_t prev_leds = {0};
+    static uint8_t prev_mods = 0;
 
-        oled_set_cursor(0, 1);
-        render_layer_state();
-        oled_set_cursor(0, 4);
-        render_led_state();
-        oled_set_cursor(0, 8);
-        render_modifiers(get_mods()|get_oneshot_mods());
-    } else {
-        oled_set_cursor(0, 1);
-        render_layer_state();
-        oled_set_cursor(0, 4);
-        render_led_state();
-        oled_set_cursor(0, 8);
-        render_modifiers(get_mods()|get_oneshot_mods());
-    }
+    uint8_t curr_layer = get_highest_layer(layer_state);
+    led_t curr_leds = host_keyboard_led_state();
+    uint8_t curr_mods = get_mods() | get_oneshot_mods();
 
+    if (curr_layer == prev_layer &&
+        curr_leds.num_lock == prev_leds.num_lock &&
+        curr_leds.caps_lock == prev_leds.caps_lock &&
+        curr_leds.scroll_lock == prev_leds.scroll_lock &&
+        curr_mods == prev_mods)
+        return false;
+
+    prev_layer = curr_layer;
+    prev_leds = curr_leds;
+    prev_mods = curr_mods;
+    
+    oled_set_cursor(0, 1);
+    render_layer_state(curr_layer);
+    oled_set_cursor(0, 4);
+    render_led_state(curr_leds);
+    oled_set_cursor(0, 8);
+    render_modifiers(curr_mods);
+   
     return false;
 }
