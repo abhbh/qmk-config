@@ -92,5 +92,5 @@ void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 // Immediately select the hold action for certain keycodes when another key is pressed
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    return IS_QK_ONE_SHOT_LAYER(keycode) || keycode == OS_LSFT || keycode == LT(4,KC_APP);
+    return !IS_QK_ONE_SHOT_MOD(keycode) || keycode == OS_LSFT;
 }
