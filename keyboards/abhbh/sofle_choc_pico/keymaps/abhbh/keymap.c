@@ -33,7 +33,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // -----> Symbols layer <-----
     [_SYM] = LAYOUT(
         XXXXXXX, _______, _______, _______, _______, _______, /* |-------------| */  _______, _______, _______, _______, _______, _______,
-        _______, KC_TILD, KC_MINS,  KC_EQL,   KC_GT, KC_AMPR, /* |-------------| */  KC_ASTR, KC_HASH, KC_SCLN, KC_COLN,  KC_GRV, _______,
+        _______, KC_TILD,  KC_EQL, KC_MINS,   KC_GT, KC_AMPR, /* |-------------| */  KC_ASTR, KC_HASH, KC_SCLN, KC_COLN,  KC_GRV, _______,
         _______,   KC_AT, KC_UNDS, KC_LPRN, KC_LCBR, KC_LBRC, /* |-------------| */  KC_EXLM, OS_LCTL, OS_LALT, OS_LGUI, OS_RSFT, _______,
       LCA(KC_4), KC_PIPE, KC_PLUS, KC_RPRN, KC_RCBR, KC_RBRC, KC_MPLY, /**/ KC_MPLY,  QK_REP, KC_PERC, KC_CIRC,  KC_DLR, KC_BSLS, XXXXXXX,
                             _______, _______, _______, MO(3), _______, /**/  KC_ENT, _______, OS_RGUI, OS_RALT, OS_RCTL),

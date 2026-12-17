@@ -19,7 +19,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 // -----> Symbols layer <-----
     [2] = LAYOUT_split_3x6_3_ex2(
-        _______, KC_TILD, KC_MINS,  KC_EQL,   KC_GT, KC_AMPR, XXXXXXX, /* |------| */ XXXXXXX, KC_ASTR, KC_HASH, KC_SCLN, KC_COLN,  KC_GRV, _______,
+        _______, KC_TILD,  KC_EQL, KC_MINS,   KC_GT, KC_AMPR, XXXXXXX, /* |------| */ XXXXXXX, KC_ASTR, KC_HASH, KC_SCLN, KC_COLN,  KC_GRV, _______,
         _______,   KC_AT, KC_UNDS, KC_LPRN, KC_LCBR, KC_LBRC, XXXXXXX, /* |------| */ XXXXXXX, KC_EXLM, OS_LCTL, OS_LALT, OS_LGUI, OS_RSFT, _______,
       LCA(KC_4), KC_PIPE, KC_PLUS, KC_RPRN, KC_RCBR, KC_RBRC,  /* /////--------------\\\\\ */   QK_REP, KC_PERC, KC_CIRC,  KC_DLR, KC_BSLS, XXXXXXX,
                                                 _______, MO(4), MO(3), /* /------\ */ KC_ENT, _______, _______),
@@ -65,5 +65,5 @@ void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 // Immediately select the hold action for certain keycodes when another key is pressed
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    return IS_QK_ONE_SHOT_LAYER(keycode) || keycode == LT(5,KC_APP);
+    return !IS_QK_ONE_SHOT_MOD(keycode) || keycode == OS_LSFT;
 }
